@@ -1,0 +1,154 @@
+% 03_methodology.tex
+\clearpage
+
+\section{Methodology}\label{ch:3}
+
+\subsection{Research approach}
+
+\noindent This project uses design science research, in which a researcher builds an artefact to solve a real problem and then tests it \cite{hevner2004design}. The artefact is OpsFlow, a custom ERP system for one clothing manufacturer. OpsFlow began as a replacement for the firm's spreadsheets and grew into one system for production, purchasing, invoicing and payroll. This project adds two AI features. Error detection holds entries that look wrong before staff save them, and sewing-line balancing suggests which operator should do each operation. Table 3.1 links each feature to the problem it solves. I follow the six steps of Peffers et al. \cite{peffers2007design}, and Chapter 2 covered the first two.
+
+
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.2216\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2659\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2659\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2466\linewidth-2\tabcolsep-0.6pt\relax}|}
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Feature}} & \textcolor{white}{\textbf{Problem at the firm}} & \textcolor{white}{\textbf{How OpsFlow solves it}} & \textcolor{white}{\textbf{How it differs from a packaged ERP}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Feature}} & \textcolor{white}{\textbf{Problem at the firm}} & \textcolor{white}{\textbf{How OpsFlow solves it}} & \textcolor{white}{\textbf{How it differs from a packaged ERP}} \\ \hline
+\endhead
+One shared system for production, purchasing, invoicing and payroll & Data sits in many separate Excel files, so files get lost and staff do not know which copy is right & Each order, purchase, invoice and payslip has one record that every module uses & Built around the firm's own forms and steps, not a package's fixed processes, which SMEs often reject \cite{buonanno2005factors}, \cite{snider2009erp} \\ \hline
+AI error detection & 1 to 2\% of spreadsheet formulas contain errors \cite{powell2009errors}, and staff check by eye, so errors reach decisions \cite{caulkins2007spreadsheet} & An Isolation Forest model for each record type holds unusual entries and names the field that looks wrong & Learns this firm's normal patterns instead of relying only on fixed rules, which miss errors no one predicted \cite{schreyer2017detection} \\ \hline
+AI sewing-line balancing & Workload is uneven across sewing stations, and supervisors assign operations by judgement \cite{chen2012assembly}, \cite{chan1998handling} & A model predicts each operator's time for each operation, and a solver suggests the plan in which the slowest station is fastest & Plans with each operator's measured speed in this factory, not fixed standard times \\ \hline
+\end{longtable}}
+\vspace{-0.6\baselineskip}\begin{center}\small\textit{Table 3.1: OpsFlow features and the problems they solve}\end{center}
+
+\noindent The study uses mixed methods. Staff interviews give the requirements, and usability tests, error counts and AI accuracy tests give the results. The numbers show whether OpsFlow works, and the interviews explain why.
+
+
+\subsection{Candidate methods}
+
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.1662\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2216\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.1994\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2105\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2023\linewidth-2\tabcolsep-0.6pt\relax}|}
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Method or option}} & \textcolor{white}{\textbf{Description}} & \textcolor{white}{\textbf{Advantages}} & \textcolor{white}{\textbf{Disadvantages}} & \textcolor{white}{\textbf{Suitability}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Method or option}} & \textcolor{white}{\textbf{Description}} & \textcolor{white}{\textbf{Advantages}} & \textcolor{white}{\textbf{Disadvantages}} & \textcolor{white}{\textbf{Suitability}} \\ \hline
+\endhead
+A. Improve the existing spreadsheets & Add validation rules, locked cells and standard templates to the current spreadsheets & Cheap and quick, with no new software or training & Errors stay \cite{powell2009errors}, \cite{caulkins2007spreadsheet}, and functions stay unconnected & Low. It treats symptoms, not the cause. \\ \hline
+B. Configure an off-the-shelf ERP such as Odoo or ERPNext & Install an existing ERP package and adapt its settings to the firm & Mature features and a faster start & Often fits SMEs poorly \cite{buonanno2005factors}, \cite{snider2009erp}, costs money to customise, and has licence and hosting fees & Medium. The features exist, but poor fit is a known risk. \\ \hline
+C. Custom build with Waterfall & Fix requirements first, then design, build and test in sequence & Clear plan and full documentation & The team fixes requirements early, and staff see the system only near the end & Low to medium. It is too rigid for unclear needs. \\ \hline
+D. Custom build with Scrum & Build in short sprints and review each increment with staff & Fits the firm's processes, gives regular feedback and allows a staged rollout \cite{ghobakhloo2018future}, \cite{schwaber2020scrum} & Scope can grow, and staff must give regular time & High. It gives the best fit and the lowest risk of building the wrong system. \\ \hline
+\end{longtable}}
+\vspace{-0.6\baselineskip}\begin{center}\small\textit{Table 3.2: Comparison of candidate development methods}\end{center}
+
+\noindent Table 3.2 compares four ways to build the system on fit with the firm's processes, cost, error reduction, delivery within one academic year and staff involvement.
+
+
+\noindent Option A costs least, but errors stay in spreadsheets that staff use every day \cite{powell2009errors}, and informal review rarely catches them \cite{caulkins2007spreadsheet}. Option B gives mature features, but packaged systems often fail SMEs because they do not fit the firm's processes \cite{buonanno2005factors}, \cite{snider2009erp}. Options C and D both produce a system built around the firm. Waterfall shows staff the system only near the end, while Scrum shows them working features after every sprint \cite{schwaber2020scrum}.
+
+
+\noindent Table 3.3 compares techniques for the two AI features. The criteria are whether a technique works with the small, unlabelled data an SME holds, whether staff can understand its output, and the strength of the evidence.
+
+
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.1440\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2216\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2216\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2327\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.1801\linewidth-2\tabcolsep-0.6pt\relax}|}
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{AI task}} & \textcolor{white}{\textbf{Technique}} & \textcolor{white}{\textbf{Strengths}} & \textcolor{white}{\textbf{Weaknesses}} & \textcolor{white}{\textbf{Decision}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{AI task}} & \textcolor{white}{\textbf{Technique}} & \textcolor{white}{\textbf{Strengths}} & \textcolor{white}{\textbf{Weaknesses}} & \textcolor{white}{\textbf{Decision}} \\ \hline
+\endhead
+Error detection & Fixed rules & Simple and transparent & Catch only the mistakes someone predicted \cite{schreyer2017detection} & Baseline and fallback \\ \hline
+Error detection & Supervised classifier & Accurate when labelled errors exist & The firm has no labelled past errors & Later, once staff answers provide labels \\ \hline
+Error detection & Deep autoencoder \cite{schreyer2017detection} & Strong results on large ERP data & Needs large data, and staff cannot see why it flags a record & Rejected \\ \hline
+Error detection & Isolation Forest \cite{liu2008isolation}, \cite{herreros2025applied}, \cite{bakumenko2022detecting} & Works on small, unlabelled data, runs fast and scores each record & Raises some false alarms & Chosen \\ \hline
+Line balancing & Ranked positional weight \cite{bongomin2020improvement} & Quick to apply by hand & Fails on complex lines with mixed machines & Baseline \\ \hline
+Line balancing & Genetic algorithm \cite{wong2006developing}, \cite{chen2012assembly}, \cite{chan1998handling} & Handles differences in operator skill & No proof that a plan is the best one, and needs tuning & Rejected \\ \hline
+Line balancing & Time prediction \cite{shen2024optimization} with a constraint solver & Uses each operator's real speed and reports plan quality & Needs operation timing data & Chosen \\ \hline
+\end{longtable}}
+\vspace{-0.6\baselineskip}\begin{center}\small\textit{Table 3.3: Comparison of AI techniques}\end{center}
+
+\noindent For data collection, I chose interviews and observation over questionnaires, because the firm is small and its staff can show me how they work.
+
+
+\subsection{Chosen method and justification}
+
+\noindent I will build OpsFlow as a custom system with Scrum, which is Option D. Poor fit, more than price, is why SMEs reject packaged ERP \cite{buonanno2005factors}, \cite{snider2009erp}, \cite{haddara2011erp}, and digital change works best in stages \cite{ghobakhloo2018future}.
+
+
+\noindent Error detection uses one Isolation Forest model \cite{liu2008isolation} for each record type. Its features describe what is normal for this firm, such as an invoice amount compared with that customer's average. OpsFlow holds a record with a high anomaly score and names the feature furthest from normal, for example ``quantity is 8 times this customer's average''. OpsFlow stores staff answers to warnings and uses them to tune the alert threshold. Herreros-Martínez et al. \cite{herreros2025applied} used Isolation Forest on real purchase records, and auditors confirmed 85\% of its top-priority flags.
+
+
+\noindent Line balancing has two stages. A gradient-boosted regression model predicts each operator's time for each operation, because learned models predict sewing times better than fixed standard times \cite{shen2024optimization}, \cite{alimran2019deep}. Google's CP-SAT solver then assigns operations so that the slowest workstation is as fast as possible, within the order of operations and the machines each operator can use. Unlike a genetic algorithm \cite{wong2006developing}, CP-SAT reports how close its plan is to the best one. The supervisor can accept or change the plan.
+
+
+\noindent One firm is a single case, so I will not generalise the results. Fixed task scripts will limit my bias as evaluator, and ranking features as Must, Should, Could or Won't have will control scope.
+
+
+\subsection{Tools, data and development process}
+
+\noindent OpsFlow will be a Python web application built with Django, a PostgreSQL database and a Bootstrap interface. The AI models will use scikit-learn \cite{pedregosa2011scikit}, and line balancing will use the CP-SAT solver in Google OR-Tools \cite{google_ortools}. All these tools are free.
+
+
+\noindent The firm will share anonymised copies of its spreadsheets with written permission. Payroll tests will use synthetic records only. If the firm does not record operation times, I will time a sample of operations in weeks 4 to 8.
+
+
+\noindent I will work in two-week Scrum sprints \cite{schwaber2020scrum} and build the AI features in the last two, once OpsFlow holds enough data. The backlog will live in GitHub Projects, and I will commit code every working day.
+
+
+\subsection{Evaluation plan}
+
+\noindent The firm's spreadsheets are the baseline. I will enter one month of past orders and purchases into OpsFlow and check both systems for errors with the procedure of Powell et al. \cite{powell2009errors}. At least five staff members will complete set tasks in both systems and fill in the System Usability Scale, or SUS \cite{brooke1996sus}, on which 68 is average \cite{bangor2008empirical}.
+
+
+\noindent For error detection, I will plant 50 known mistakes in unseen records and compare the model's precision and recall with rule-based checks. Bakumenko and Elragal \cite{bakumenko2022detecting} found that Isolation Forest flagged 9.38\% of entries, so I cap false alarms at 10\%. For line balancing, I will compare predicted times with actual times, and the solver's plan with ranked positional weight \cite{bongomin2020improvement} and the supervisor's plan. Table 3.4 links each test to an objective.
+
+
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.1883\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2991\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2548\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2577\linewidth-2\tabcolsep-0.6pt\relax}|}
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Objective}} & \textcolor{white}{\textbf{Evaluation activity}} & \textcolor{white}{\textbf{Measure}} & \textcolor{white}{\textbf{Success criterion}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Objective}} & \textcolor{white}{\textbf{Evaluation activity}} & \textcolor{white}{\textbf{Measure}} & \textcolor{white}{\textbf{Success criterion}} \\ \hline
+\endhead
+O2, design & Staff review requirements and screen designs & Share of Must-have requirements approved & At least 90\% approved before building starts \\ \hline
+O3, build & Run test cases for each module, including both AI features & Test pass rate and number of critical defects & All Must-have tests pass, with no open critical defects \\ \hline
+O4, evaluate & Compare data accuracy with one month of spreadsheet records & Errors per 100 records in each system & Fewer errors in OpsFlow than in the spreadsheets \\ \hline
+O4, evaluate & Usability test with at least five staff members & SUS score and task time & SUS of 68 or more \cite{bangor2008empirical}, and tasks no slower than in the spreadsheets \\ \hline
+O4, evaluate & Error detection on 50 planted mistakes in unseen records, compared with rule-based checks & Recall and precision & Recall of at least 80\%, false alarms on under 10\% of correct entries \cite{bakumenko2022detecting}, and higher precision and recall than the rules \\ \hline
+O4, evaluate & Time prediction on held-out operations & Mean absolute error against actual times & Lower error than the firm's standard times \\ \hline
+O4, evaluate & Line plan compared with ranked positional weight \cite{bongomin2020improvement} and the supervisor's plan & Line efficiency in percent and time at the slowest workstation & Higher line efficiency than both \\ \hline
+\end{longtable}}
+\vspace{-0.6\baselineskip}\begin{center}\small\textit{Table 3.4: Evaluation plan mapped to objectives}\end{center}
+
+\subsection{Ethical, legal, social and professional considerations}
+
+\noindent I submitted an ethics application to the TKH Institutional Review Board on 12 December 2026, with reference number 223, and I will collect no data before approval. Staff will give informed consent, may withdraw at any time and will stay anonymous. I will follow Egypt's Personal Data Protection Law, No. 151 of 2020, and GDPR principles, and delete the data when the project ends.
+
+
+\noindent A manager could use operator speed data to punish operators, so OpsFlow stores it under anonymous IDs and uses it only for balancing. AI warnings and plans are advice that staff can override. Ownership of the code follows Coventry University's intellectual property policy, and the firm will have permission to use OpsFlow. scikit-learn uses the BSD licence and OR-Tools uses the Apache 2.0 licence, and both allow this use. I will follow the BCS Code of Conduct, and staff will join every sprint review.
+
+
+\subsection{Risks and mitigation}
+
+\noindent Table 3.5 lists the main risks. An early ethics application, synthetic data until approval and a simpler fallback for each AI feature reduce most of them.
+
+
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.3324\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.1219\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.1219\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.4239\linewidth-2\tabcolsep-0.6pt\relax}|}
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Risk}} & \textcolor{white}{\textbf{Likeli\-hood}} & \textcolor{white}{\textbf{Impact}} & \textcolor{white}{\textbf{Mitigation}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Risk}} & \textcolor{white}{\textbf{Likeli\-hood}} & \textcolor{white}{\textbf{Impact}} & \textcolor{white}{\textbf{Mitigation}} \\ \hline
+\endhead
+The firm withdraws access to staff or data & M & H & Sign an agreement early, and keep synthetic data based on the spreadsheet structure as a fallback \\ \hline
+Ethics approval is delayed & M & H & Apply in week 1, and build with synthetic data until approval \\ \hline
+There is not enough clean data to train the AI features & M & H & Rule-based checks replace the error model, and ranked positional weight replaces the solver \\ \hline
+Operators see speed tracking as surveillance & M & M & Use anonymous IDs, use the data only for balancing, and explain the purpose before timing \\ \hline
+Scope grows beyond the available time & H & M & Rank features as Must, Should and Could, and move or drop lower-priority features \\ \hline
+Code or data is lost & L & H & Push to GitHub every day and keep encrypted backups \\ \hline
+\end{longtable}}
+\vspace{-0.6\baselineskip}\begin{center}\small\textit{Table 3.5: Risk register}\end{center}
