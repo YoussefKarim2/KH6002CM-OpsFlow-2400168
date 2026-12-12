@@ -1,0 +1,68 @@
+% 01_proposal.tex
+\clearpage
+
+\section{Project proposal}\label{ch:1}
+
+\subsection{Background and context}
+
+\noindent Many small clothing manufacturers run their operations on spreadsheets. The firm in this project keeps orders, production, purchasing, invoicing and payroll in many separate Excel files. Spreadsheets in daily use contain errors. An audit of 50 such spreadsheets found errors in 0.9 to 1.8\% of formula cells \cite{powell2009errors}. Packaged ERP systems are the usual alternative, but Section 2.3 shows that they fit many SMEs poorly. The firm's managers, office staff and sewing-line supervisors rely on these files every day.
+
+
+\subsection{Problem statement and research gap}
+
+\noindent The firm runs its whole operation on separate spreadsheets, so files get lost, staff cannot tell which copy is current, and errors reach decisions unnoticed. Section 2.5 sets out the research gap. Studies of ERP in SMEs stop at implementation, factory studies test one production function in one case, and AI studies test one algorithm on historical data outside a working system. No study evaluates a low-cost custom ERP system that replaces spreadsheets in a small clothing manufacturer and uses AI to check its data and balance its sewing lines.
+
+
+\subsection{Aim, objectives and research questions}
+
+\noindent \textbf{Aim. }Design, build and evaluate OpsFlow, a custom ERP system with two AI features, to replace spreadsheets in a small clothing manufacturer.
+
+
+\noindent \textbf{O1. }Review research on spreadsheet errors, ERP in SMEs and AI for error detection and line balancing, and state the research gap, by week 4.
+
+
+\noindent \textbf{O2. }Design OpsFlow with staff and get at least 90\% of the Must-have requirements approved by week 8.
+
+
+\noindent \textbf{O3. }Build OpsFlow and its two AI features, error detection and sewing-line balancing, in five two-week Scrum sprints by week 18.
+
+
+\noindent \textbf{O4. }Evaluate OpsFlow against the firm's spreadsheets on data errors, usability and line efficiency by week 21.
+
+
+\noindent \textbf{RQ1. }To what extent does OpsFlow reduce data errors compared with the firm's spreadsheets, and do staff find it easy to use?
+
+
+\noindent \textbf{RQ2. }How accurately do the two AI features detect errors and plan sewing lines, compared with simpler methods?
+
+
+\subsection{Value and beneficiaries}
+
+\noindent The firm's managers and office staff get one reliable record of orders, purchases, invoices and payroll, and fewer errors reach their decisions. Sewing-line supervisors get a suggested operator plan based on measured speeds. Other small clothing manufacturers get evidence on whether a low-cost custom ERP with AI is worth building. Researchers get an evaluation of AI error detection and line balancing inside a working SME system, which Section 2.5 shows is missing. The project succeeds if OpsFlow meets the criteria in Table 3.4.
+
+
+\subsection{Scope and deliverables}
+
+\noindent The project covers production, purchasing, invoicing and payroll records for one clothing manufacturer, and the two AI features. It excludes links to banks, suppliers' systems and factory machines. The deliverables are the OpsFlow web application with its source code on GitHub, a test dataset of anonymised and synthetic records, the evaluation results and the final report.
+
+
+\subsection{Work packages and time plan}
+
+\noindent The project runs for 24 weeks in five work packages, shown in Table 1.1. Testing starts in week 16, before building ends, so I can fix problems in the last sprints. I submit the ethics application in week 1 and collect no data before approval in week 4. Appendix A shows the Gantt chart with all tasks and milestones.
+
+
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.2216\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.3131\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.1108\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2216\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.1329\linewidth-2\tabcolsep-0.6pt\relax}|}
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Work package}} & \textcolor{white}{\textbf{Main tasks}} & \textcolor{white}{\textbf{Weeks}} & \textcolor{white}{\textbf{Deliverable}} & \textcolor{white}{\textbf{Objective}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Work package}} & \textcolor{white}{\textbf{Main tasks}} & \textcolor{white}{\textbf{Weeks}} & \textcolor{white}{\textbf{Deliverable}} & \textcolor{white}{\textbf{Objective}} \\ \hline
+\endhead
+WP1. Research and ethics & Literature review, ethics application and an agreement with the firm & 1 to 4 & Literature review and ethics approval & O1 \\ \hline
+WP2. Requirements and design & Staff interviews, observation, screen designs and database design & 4 to 8 & Approved requirements and designs & O2 \\ \hline
+WP3. Build & Five two-week Scrum sprints, with the AI features in sprints 4 and 5 & 8 to 18 & Working OpsFlow on GitHub & O3 \\ \hline
+WP4. Testing and evaluation & Test cases, error comparison, usability tests and AI tests & 16 to 21 & Evaluation results & O4 \\ \hline
+WP5. Write-up and presentation & Final report and presentation & 19 to 24 & Final report and presentation & O1 to O4 \\ \hline
+\end{longtable}}
+\vspace{-0.6\baselineskip}\begin{center}\small\textit{Table 1.1: Work packages and time plan, with the Gantt chart in Appendix A}\end{center}
