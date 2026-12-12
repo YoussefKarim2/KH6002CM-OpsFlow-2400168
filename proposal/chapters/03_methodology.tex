@@ -5,7 +5,7 @@
 
 \subsection{Research approach}
 
-\noindent This project uses design science research, in which a researcher builds an artefact to solve a real problem and then tests it \cite{hevner2004design}. The artefact is OpsFlow, a custom ERP system for one clothing manufacturer. OpsFlow began as a replacement for the firm's spreadsheets and grew into one system for production, purchasing, invoicing and payroll. This project adds two AI features. Error detection holds entries that look wrong before staff save them, and sewing-line balancing suggests which operator should do each operation. Table 3.1 links each feature to the problem it solves. I follow the six steps of Peffers et al. \cite{peffers2007design}, and Chapter 2 covered the first two.
+\noindent This project uses design science research, in which a researcher builds an artefact to solve a real problem and then tests it \cite{hevner2004design}. The artefact is OpsFlow, a custom ERP system for one clothing manufacturer. OpsFlow began as a replacement for the firm's spreadsheets and grew into one system for production, purchasing, invoicing and payroll. This project adds two AI features, and Table 3.1 links each feature to the problem it solves. I follow the six steps of Peffers et al. \cite{peffers2007design}, and Chapter 2 covered the first two.
 
 
 {\footnotesize\renewcommand{\arraystretch}{1.25}
@@ -77,7 +77,7 @@ Line balancing & Time prediction \cite{shen2024optimization} with a constraint s
 \noindent I will build OpsFlow as a custom system with Scrum, which is Option D. Poor fit, more than price, is why SMEs reject packaged ERP \cite{buonanno2005factors}, \cite{snider2009erp}, \cite{haddara2011erp}, and digital change works best in stages \cite{ghobakhloo2018future}.
 
 
-\noindent Error detection uses one Isolation Forest model \cite{liu2008isolation} for each record type. Its features describe what is normal for this firm, such as an invoice amount compared with that customer's average. OpsFlow holds a record with a high anomaly score and names the feature furthest from normal, for example ``quantity is 8 times this customer's average''. Herreros-Martínez et al. \cite{herreros2025applied} used Isolation Forest on real purchase records, and auditors confirmed 85\% of its top-priority flags.
+\noindent Error detection uses one Isolation Forest model \cite{liu2008isolation} for each record type. Its features describe what is normal for this firm, such as an invoice amount compared with that customer's average. OpsFlow holds a record with a high anomaly score and names the feature furthest from normal, for example ``quantity is 8 times this customer's average''.
 
 
 \noindent Line balancing has two stages. A gradient-boosted regression model predicts each operator's time for each operation, because learned models predict sewing times better than fixed standard times \cite{shen2024optimization}, \cite{alimran2019deep}. Google's CP-SAT solver then assigns operations so that the slowest workstation is as fast as possible, within the order of operations and the machines each operator can use. The supervisor can accept or change the plan.
@@ -94,7 +94,7 @@ Line balancing & Time prediction \cite{shen2024optimization} with a constraint s
 \noindent The firm will share anonymised copies of its spreadsheets with written permission. Payroll tests will use synthetic records only. If the firm does not record operation times, I will time a sample of operations in weeks 4 to 8.
 
 
-\noindent I will work in two-week Scrum sprints \cite{schwaber2020scrum} and build the AI features in the last two, once OpsFlow holds enough data. I will commit code to GitHub every working day.
+\noindent I will work in two-week Scrum sprints \cite{schwaber2020scrum} and build the AI features in the last two. I will commit code to GitHub every working day.
 
 
 \subsection{Evaluation plan}
