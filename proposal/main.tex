@@ -1,0 +1,68 @@
+% KH6002CMD Project Discovery: Project Proposal Portfolio
+% OpsFlow, Youssef Karim, 2400168
+% Compile with pdfLaTeX and BibTeX (on Overleaf: upload the folder and press Recompile).
+\documentclass[11pt,a4paper]{article}
+
+% ---------------------------------------------------------------
+% Student details: edit these lines only
+\newcommand{\studentname}{Youssef Karim}
+\newcommand{\studentid}{2400168}
+\newcommand{\programme}{Computer Science (CS)}
+\newcommand{\ethicsnumber}{223}                                % TKH Institutional Review Board reference
+\newcommand{\ethicsstatus}{Submitted to the TKH Institutional Review Board on 12 December 2026, pending review}
+\newcommand{\githuburl}{\url{https://github.com/YoussefKarim2/KH6002CM-OpsFlow-2400168}}
+\newcommand{\signedname}{Youssef Karim (electronic signature)}
+\newcommand{\signeddate}{12 December 2026}
+% Guidance boxes are not used in this version
+\newif\ifguidance
+\guidancefalse
+% ---------------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,longtable,array,setspace,fancyhdr,titlesec}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\definecolor{navy}{HTML}{1C2B39}
+\definecolor{grey}{HTML}{5C6470}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setstretch{1.3}
+\setlength{\arrayrulewidth}{0.4pt}
+\arrayrulecolor{grey!60}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{0pt}{1em}
+\pagestyle{fancy}\fancyhf{}
+\rhead{\small\color{grey}KH6002CMD Project Discovery \textperiodcentered{} \studentid}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{Table of contents}
+
+\begin{document}
+
+\input{frontmatter}
+
+\clearpage
+\tableofcontents
+
+\input{chapters/01_proposal}
+\input{chapters/02_literature_review}
+\input{chapters/03_methodology}
+\input{chapters/04_generative_ai}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\input{chapters/05_appendices}
+
+\end{document}
