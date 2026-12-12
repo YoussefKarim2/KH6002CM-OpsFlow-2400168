@@ -45,7 +45,7 @@ D. Custom build with Scrum & Build in short sprints and review each increment wi
 \noindent Table 3.2 compares four ways to build the system on fit with the firm's processes, cost, error reduction, delivery within one academic year and staff involvement.
 
 
-\noindent Option A costs least, but errors stay in spreadsheets that staff use every day \cite{powell2009errors}, and informal review rarely catches them \cite{caulkins2007spreadsheet}. Option B gives mature features, but packaged systems often fail SMEs because they do not fit the firm's processes \cite{buonanno2005factors}, \cite{snider2009erp}. Options C and D both produce a system built around the firm. Waterfall shows staff the system only near the end, while Scrum shows them working features after every sprint \cite{schwaber2020scrum}.
+\noindent Option A costs least, but errors stay in spreadsheets that staff use every day \cite{powell2009errors}, and informal review rarely catches them \cite{caulkins2007spreadsheet}. Option B gives mature features, but packaged systems often fail SMEs because they do not fit the firm's processes \cite{buonanno2005factors}, \cite{snider2009erp}. Waterfall shows staff the system only near the end, while Scrum shows them working features after every sprint \cite{schwaber2020scrum}.
 
 
 \noindent Table 3.3 compares techniques for the two AI features. The criteria are whether a technique works with the small, unlabelled data an SME holds, whether staff can understand its output, and the strength of the evidence.
@@ -77,10 +77,10 @@ Line balancing & Time prediction \cite{shen2024optimization} with a constraint s
 \noindent I will build OpsFlow as a custom system with Scrum, which is Option D. Poor fit, more than price, is why SMEs reject packaged ERP \cite{buonanno2005factors}, \cite{snider2009erp}, \cite{haddara2011erp}, and digital change works best in stages \cite{ghobakhloo2018future}.
 
 
-\noindent Error detection uses one Isolation Forest model \cite{liu2008isolation} for each record type. Its features describe what is normal for this firm, such as an invoice amount compared with that customer's average. OpsFlow holds a record with a high anomaly score and names the feature furthest from normal, for example ``quantity is 8 times this customer's average''. OpsFlow stores staff answers to warnings and uses them to tune the alert threshold. Herreros-Martínez et al. \cite{herreros2025applied} used Isolation Forest on real purchase records, and auditors confirmed 85\% of its top-priority flags.
+\noindent Error detection uses one Isolation Forest model \cite{liu2008isolation} for each record type. Its features describe what is normal for this firm, such as an invoice amount compared with that customer's average. OpsFlow holds a record with a high anomaly score and names the feature furthest from normal, for example ``quantity is 8 times this customer's average''. Herreros-Martínez et al. \cite{herreros2025applied} used Isolation Forest on real purchase records, and auditors confirmed 85\% of its top-priority flags.
 
 
-\noindent Line balancing has two stages. A gradient-boosted regression model predicts each operator's time for each operation, because learned models predict sewing times better than fixed standard times \cite{shen2024optimization}, \cite{alimran2019deep}. Google's CP-SAT solver then assigns operations so that the slowest workstation is as fast as possible, within the order of operations and the machines each operator can use. Unlike a genetic algorithm \cite{wong2006developing}, CP-SAT reports how close its plan is to the best one. The supervisor can accept or change the plan.
+\noindent Line balancing has two stages. A gradient-boosted regression model predicts each operator's time for each operation, because learned models predict sewing times better than fixed standard times \cite{shen2024optimization}, \cite{alimran2019deep}. Google's CP-SAT solver then assigns operations so that the slowest workstation is as fast as possible, within the order of operations and the machines each operator can use. The supervisor can accept or change the plan.
 
 
 \noindent One firm is a single case, so I will not generalise the results. Fixed task scripts will limit my bias as evaluator, and ranking features as Must, Should, Could or Won't have will control scope.
@@ -94,7 +94,7 @@ Line balancing & Time prediction \cite{shen2024optimization} with a constraint s
 \noindent The firm will share anonymised copies of its spreadsheets with written permission. Payroll tests will use synthetic records only. If the firm does not record operation times, I will time a sample of operations in weeks 4 to 8.
 
 
-\noindent I will work in two-week Scrum sprints \cite{schwaber2020scrum} and build the AI features in the last two, once OpsFlow holds enough data. The backlog will live in GitHub Projects, and I will commit code every working day.
+\noindent I will work in two-week Scrum sprints \cite{schwaber2020scrum} and build the AI features in the last two, once OpsFlow holds enough data. I will commit code to GitHub every working day.
 
 
 \subsection{Evaluation plan}
@@ -128,7 +128,7 @@ O4, evaluate & Line plan compared with ranked positional weight \cite{bongomin20
 \noindent I submitted an ethics application to the TKH Institutional Review Board on 12 December 2026, with reference number 223, and I will collect no data before approval. Staff will give informed consent, may withdraw at any time and will stay anonymous. I will follow Egypt's Personal Data Protection Law, No. 151 of 2020, and GDPR principles, and delete the data when the project ends.
 
 
-\noindent A manager could use operator speed data to punish operators, so OpsFlow stores it under anonymous IDs and uses it only for balancing. AI warnings and plans are advice that staff can override. Ownership of the code follows Coventry University's intellectual property policy, and the firm will have permission to use OpsFlow. scikit-learn uses the BSD licence and OR-Tools uses the Apache 2.0 licence, and both allow this use. I will follow the BCS Code of Conduct, and staff will join every sprint review.
+\noindent A manager could use operator speed data to punish operators, so OpsFlow stores it under anonymous IDs and uses it only for balancing. AI warnings and plans are advice that staff can override. Ownership of the code follows Coventry University's intellectual property policy, and the firm will have permission to use OpsFlow. All libraries used have open-source licences that allow this use. I will follow the BCS Code of Conduct, and staff will join every sprint review.
 
 
 \subsection{Risks and mitigation}
