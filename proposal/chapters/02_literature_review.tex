@@ -1,0 +1,112 @@
+% 02_literature_review.tex
+\clearpage
+
+\section{Literature review}\label{ch:2}
+
+\subsection{Introduction}
+
+\noindent This chapter reviews research relevant to OpsFlow, a custom enterprise resource planning (ERP) system with two AI features, built for a clothing manufacturer that runs its operations on spreadsheets. In this review, an ERP system is one shared system for production, purchasing, invoicing and payroll. Small and medium-sized enterprises (SMEs) are firms with fewer than 250 employees. I searched Google Scholar with these keyword combinations: ``spreadsheet errors'', ``ERP'' with ``SME'', ``Industry 4.0'' with ``SME'', ``apparel'' or ``garment'' with ``production planning'' or ``line balancing'', and ``anomaly detection'' or ``isolation forest'' with ``ERP'' or ``purchase''. I started from three seed papers and followed Google Scholar's ``Cited by'' and ``Related articles'' links. I included peer-reviewed journal and conference papers in English published between 1998 and 2025, plus one widely cited preprint on AI error detection. I checked every source against its Google Scholar entry and its publisher's page. Sections 2.2, 2.3 and 2.4 cover spreadsheets, ERP in SMEs, and digital production planning and AI. Section 2.5 discusses the evidence, and Section 2.6 concludes.
+
+
+\subsection{Spreadsheets as operational infrastructure}
+
+\noindent Spreadsheets are the default tool for planning and recording work in SMEs, and the evidence on their reliability is poor. In a field audit of 50 spreadsheets in daily use, Powell et al. \cite{powell2009errors} found errors in 0.9 to 1.8\% of formula cells, and most errors sat in a few spreadsheets. This rate looks low, but one wrong cell affects every calculation that uses it. The same authors' earlier review \cite{powell2008review} explains why field evidence matters. Most spreadsheet error studies were laboratory experiments, and researchers had no shared way to classify errors, so earlier work may understate the problem.
+
+
+\noindent Caulkins et al. \cite{caulkins2007spreadsheet} studied the people who use spreadsheets to make decisions. In 45 interviews with executives and senior managers, almost all said errors were common, and most could recall an error that led to a poor decision. Yet most checking was informal, and a sizeable minority believed a reviewer would catch any serious mistake. The audit in \cite{powell2009errors} contradicts that belief, because errors stayed in spreadsheets that staff used every day.
+
+
+\noindent These studies agree that spreadsheet errors are frequent and that the people who rely on spreadsheets rarely see them. None of the studies looks at manufacturing or at SMEs, and the most recent is from 2009. They also do not test whether errors fall when a firm replaces its spreadsheets. For OpsFlow, this means staff checking is not enough, and the system itself has to check entries.
+
+
+\subsection{ERP systems in SMEs}
+
+\noindent ERP systems are the usual alternative to spreadsheets, but research shows they often fit SMEs poorly. In a survey comparing SMEs with large companies, Buonanno et al. \cite{buonanno2005factors} found that SMEs that rejected ERP cited structural and organisational reasons more often than cost. Large firms adopted ERP mainly to connect their processes and remove inconsistent data. Snider et al. \cite{snider2009erp} studied five Canadian SMEs and identified factors that separated successful from failed ERP projects. Some of these factors contradicted the findings of studies on large firms. Alaskari et al. \cite{alaskari2014critical} linked ERP success factors in manufacturing SMEs to the success factors for lean tools, but their evidence rests on six questionnaire responses.
+
+
+\noindent Haddara and Zach's review \cite{haddara2011erp} shows that SME research concentrates on adoption and implementation and rarely studies how firms use a system after it goes live. Studies \cite{buonanno2005factors,snider2009erp,alaskari2014critical} follow this pattern, and all three stop at implementation. Researchers therefore know little about whether ERP keeps delivering value after go-live, and my evaluation of OpsFlow covers that stage.
+
+
+\noindent The evidence is strongest on why ERP projects in SMEs succeed or fail. However, it comes mostly from surveys and small case samples, and much of it predates cloud-based and low-cost systems. These studies also treat ERP as a packaged product that a firm buys and configures. None of them covers the clothing sector, where frequent style changes and small batches make planning harder. For OpsFlow, a system designed around the firm's existing processes may avoid the fit problems reported in \cite{buonanno2005factors} and \cite{snider2009erp}.
+
+
+\subsection{Digital production planning and AI in SMEs and clothing}
+
+\noindent Industry 4.0 research shows the same gap between what technology offers and what SMEs use. Moeuf et al. \cite{moeuf2018industrial} found that SMEs use a narrow set of tools, mainly to monitor production rather than plan it. Mittal et al. \cite{mittal2018critical} explain that most maturity models assume the money and expertise of large firms. In 271 UK manufacturing SMEs, Masood and Sonntag \cite{masood2020industry} found that finance and knowledge were the main barriers. Ghobakhloo \cite{ghobakhloo2018future}, \cite{ghobakhloo2020determinants} argues for adopting technology in planned stages, and Müller et al. \cite{muller2024barriers} and Yang et al. \cite{yang2023adoption} show that SMEs adopt tools for operational gains. Few of these studies test a solution in a real firm.
+
+
+\noindent Clothing production adds its own problems, such as seasonal demand, frequent style changes and labour-intensive sewing. Bertola and Teunissen \cite{bertola2018fashion} and Casciani et al. \cite{casciani2022exploring} review digital change in fashion, but they focus on design, retail and supply chains. Studies inside factories report measured gains. Koç and Eryürük \cite{koc2025optimizing} raised sewing-line efficiency from 79.68\% to 88.31\% with real-time data. Bongomin et al. \cite{bongomin2020improvement}, \cite{bongomin2020complex} showed that a simple line-balancing method fails on complex lines, and Wong et al. \cite{wong2014intelligent} used RFID data to improve production plans. Each study tests one function in one case, with equipment and expertise that most SMEs lack.
+
+
+\noindent AI can address both problems. For data errors, anomaly detection learns what normal records look like and flags records that differ, so it needs no examples of past mistakes \cite{chandola2009anomaly}. Isolation Forest does this with little computing power by counting how few random splits it takes to isolate one record from the rest \cite{liu2008isolation}. Schreyer et al. \cite{schreyer2017detection} applied deep autoencoders to real ERP journal entries and beat baseline methods, but fewer than one in five of their flagged entries were real anomalies. For line balancing, Wong et al. \cite{wong2006developing} used a genetic algorithm to assign clothing operators to workstations, and Shen and Ji \cite{shen2024optimization} used a neural network to predict sewing times.
+
+
+\noindent Table 2.2 lists seven case studies in which a firm had a problem and researchers used AI to solve it. Herreros-Martínez et al. \cite{herreros2025applied} used Isolation Forest on 65,712 purchase records that auditors could not check by hand, and auditors confirmed 85\% of the top 200 flags as actionable. Bakumenko and Elragal \cite{bakumenko2022detecting} found that Isolation Forest caught every anomaly planted in the ledgers of nine companies, but it also flagged 9.38\% of all entries. In clothing production, genetic algorithms balanced sewing lines better than the supervisors' methods \cite{chen2012assembly}, \cite{chan1998handling}, neural networks predicted sewing times \cite{shen2024optimization} and team productivity \cite{alimran2019deep}, and Guo et al. \cite{guo2009intelligent} planned work with RFID data and a genetic algorithm. In every case, the AI ran on one task outside the firm's daily system.
+
+
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.1662\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2216\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.1994\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2105\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2023\linewidth-2\tabcolsep-0.6pt\relax}|}
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Study}} & \textcolor{white}{\textbf{Firm and data}} & \textcolor{white}{\textbf{Problem}} & \textcolor{white}{\textbf{AI method}} & \textcolor{white}{\textbf{Result}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Study}} & \textcolor{white}{\textbf{Firm and data}} & \textcolor{white}{\textbf{Problem}} & \textcolor{white}{\textbf{AI method}} & \textcolor{white}{\textbf{Result}} \\ \hline
+\endhead
+Herreros-Martínez et al. \cite{herreros2025applied}, 2025 & Two companies in a multinational group; 65,712 purchase records from 2021 & Auditors could not check every purchase, and sampling missed cases & Clustering with Isolation Forest & Auditors confirmed 85\% of 200 top-priority flags as actionable \\ \hline
+Bakumenko and Elragal \cite{bakumenko2022detecting}, 2022 & Nine companies; 32,100 ledger transactions with 148 anomalies planted by auditors & Audit sampling is slow and leaves errors unchecked & Seven supervised models, Isolation Forest and an autoencoder & Isolation Forest found every planted anomaly in its test set but flagged 9.38\% of entries \\ \hline
+Chen et al. \cite{chen2012assembly}, 2012 & Sportswear factory in south China; lines of 34 tasks on 20 stations and 176 tasks on 54 stations & Uneven workload across stations; managers assigned work by judgement & Grouping genetic algorithm & Outperformed the methods the factory used \\ \hline
+Chan et al. \cite{chan1998handling}, 1998 & Clothing assembly lines & Many supervisors balanced lines with a simple greedy rule & Genetic algorithm & Performed much better than the greedy rule \\ \hline
+Shen and Ji \cite{shen2024optimization}, 2024 & One women's clothing maker; 231 sewing processes & Planning needs accurate standard sewing times & Neural network tuned by particle swarm optimisation & Average relative error of 0.38\%, against 14.84\% for a standard network \\ \hline
+Al Imran et al. \cite{alimran2019deep}, 2019 & Garment factory in Bangladesh; sewing and finishing teams; 1,197 records from January to March 2015 & Actual productivity often fell short of targets, causing delays and losses & Deep neural network & Mean absolute error of 0.086, against 0.15 for a simple average \\ \hline
+Guo et al. \cite{guo2009intelligent}, 2009 & Flexible assembly line with RFID data capture & Operator efficiency changes as operators learn, so fixed plans go wrong & RFID data with a two-level genetic algorithm & Made effective production control decisions in experiments \\ \hline
+\end{longtable}}
+\vspace{-0.6\baselineskip}\begin{center}\small\textit{Table 2.2: AI case studies in real firms}\end{center}
+
+\subsection{Critical discussion and research gap}
+
+{\footnotesize\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.1662\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2216\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.1994\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2105\linewidth-2\tabcolsep-0.6pt\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.2023\linewidth-2\tabcolsep-0.6pt\relax}|}
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Study}} & \textcolor{white}{\textbf{Approach / method}} & \textcolor{white}{\textbf{Data / evaluation}} & \textcolor{white}{\textbf{Key findings}} & \textcolor{white}{\textbf{Limitations}} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{navy}\textcolor{white}{\textbf{Study}} & \textcolor{white}{\textbf{Approach / method}} & \textcolor{white}{\textbf{Data / evaluation}} & \textcolor{white}{\textbf{Key findings}} & \textcolor{white}{\textbf{Limitations}} \\ \hline
+\endhead
+Powell et al. \cite{powell2009errors}, 2009 & Field audit & 50 operational spreadsheets & Errors in about 0.9 to 1.8\% of formula cells, concentrated in a few spreadsheets & Non-random sample; judging errors is partly subjective \\ \hline
+Powell et al. \cite{powell2008review}, 2008 & Critical literature review & Published spreadsheet error studies & Most evidence comes from lab experiments; no shared error taxonomy & Pre-dates cloud and low-code tools \\ \hline
+Caulkins et al. \cite{caulkins2007spreadsheet}, 2007 & Semi-structured interviews & 45 executives and senior managers & Errors are common and sometimes lead to bad decisions; checking is mostly informal & Self-reported; convenience sample \\ \hline
+Buonanno et al. \cite{buonanno2005factors}, 2005 & Comparative survey & SMEs and large companies & SMEs reject ERP for organisational reasons more than cost & Findings are now two decades old \\ \hline
+Snider et al. \cite{snider2009erp}, 2009 & Multiple case study & 5 Canadian SMEs; interviews and documents & Identified factors separating successful and failed ERP projects & Five cases; manufacturing and distribution only \\ \hline
+Alaskari et al. \cite{alaskari2014critical}, 2014 & Literature review and questionnaire & 6 responses from 10 SMEs & ERP and lean success factors are positively correlated & Sample of six responses \\ \hline
+Haddara and Zach \cite{haddara2011erp}, 2011 & Literature review & ERP studies in SMEs & Research focuses on adoption and implementation; later use is neglected & Covers work up to about 2010 \\ \hline
+Moeuf et al. \cite{moeuf2018industrial}, 2018 & Systematic literature review & Industry 4.0 studies in SMEs & SMEs use few tools, mainly to monitor rather than plan & Small and recent evidence base \\ \hline
+Mittal et al. \cite{mittal2018critical}, 2018 & Critical review & Industry 4.0 maturity models & Models assume large-firm resources and fit SMEs poorly & Proposes SME needs but no tested model \\ \hline
+Masood and Sonntag \cite{masood2020industry}, 2020 & Survey & 271 UK manufacturing SMEs & Benefits: flexibility, efficiency, quality; barriers: finance, knowledge & Perceptions only; UK context \\ \hline
+Ghobakhloo \cite{ghobakhloo2018future}, 2018 & Review and conceptual roadmap & Industry 4.0 literature & Transition should be staged and planned step by step & Untested; not SME-specific \\ \hline
+Ghobakhloo \cite{ghobakhloo2020determinants}, 2020 & Analysis of implementation determinants & Smart manufacturing technologies & Identifies the factors that drive digital technology implementation & Not specific to SMEs or apparel \\ \hline
+Müller et al. \cite{muller2024barriers}, 2024 & Multiple case study & SMEs and their supply chains & Success depends on operational benefits and supply chain integration & Qualitative; limited generalisation \\ \hline
+Yang et al. \cite{yang2023adoption}, 2023 & Fuzzy multi-criteria decision model & Empirical case of small, medium and micro firms & Ranks the criteria that shape digital technology adoption & Relies on expert judgement; complex to apply \\ \hline
+Bertola and Teunissen \cite{bertola2018fashion}, 2018 & Review and framework & Fashion industry literature & Maps digital change across the fashion value chain & Focuses on brands and retail, not factories \\ \hline
+Casciani et al. \cite{casciani2022exploring}, 2022 & Desk research & Fashion industry digital transformation & Digital tools can reshape supply chains; cost, skills and resistance slow adoption & No factory-level evaluation \\ \hline
+Koç and Eryürük \cite{koc2025optimizing}, 2025 & Case study of a software system & One apparel sewing line & Line efficiency rose from 79.68\% to 88.31\%; output per operator up 10\% & Single case and single function \\ \hline
+Bongomin et al. \cite{bongomin2020improvement}, 2020 & Case study; ranked positional weight method & Trouser assembly line in one factory & Simple heuristic fails on complex lines with mixed machines & Single factory \\ \hline
+Bongomin et al. \cite{bongomin2020complex}, 2020 & Simulation-based optimisation & 69-workstation trouser line & Throughput up 30 to 55\%; efficiency from 61.2\% to 95.2\% & Needs simulation software and expertise \\ \hline
+Wong et al. \cite{wong2014intelligent}, 2014 & RFID data with multi-objective optimisation & Experiments on industrial data & Produced better plans than existing industrial solutions & Requires RFID infrastructure \\ \hline
+Chandola et al. \cite{chandola2009anomaly}, 2009 & Survey & Anomaly detection methods across many fields & Unsupervised methods find unusual records without labelled examples & General survey; no business-system evaluation \\ \hline
+Liu et al. \cite{liu2008isolation}, 2008 & New algorithm with benchmark tests & Public benchmark datasets & Isolation Forest finds unusual records quickly and needs little data & Not tested on business records \\ \hline
+Schreyer et al. \cite{schreyer2017detection}, 2017 & Deep autoencoder & Two real ERP journal-entry datasets & Beat baseline methods; flagged under 0.15\% of entries & Under 20\% of flags were genuine; needs large data \\ \hline
+Wong et al. \cite{wong2006developing}, 2006 & Genetic algorithm & Experiments on an apparel assembly line & Optimises which operator works at which station & Experimental; no guarantee of the best plan \\ \hline
+Shen and Ji \cite{shen2024optimization}, 2024 & Neural network tuned by particle swarm & 231 sewing processes from one clothing maker & Average relative error of 0.38\% in predicted sewing times & One factory; complex to tune \\ \hline
+\end{longtable}}
+\vspace{-0.6\baselineskip}\begin{center}\small\textit{Table 2.1: Comparison of key studies}\end{center}
+
+\noindent Across the themes, the studies share three limitations. First, the evidence is fragmented. Spreadsheet research \cite{powell2009errors,powell2008review,caulkins2007spreadsheet} ignores manufacturing, ERP research \cite{buonanno2005factors,snider2009erp,alaskari2014critical,haddara2011erp} stops at implementation, and Industry 4.0 research \cite{moeuf2018industrial,mittal2018critical,masood2020industry,ghobakhloo2018future,ghobakhloo2020determinants,muller2024barriers,yang2023adoption} rarely reaches production planning. Second, the findings conflict on cost. Buonanno et al. \cite{buonanno2005factors} found that cost was not the main barrier, while Masood and Sonntag \cite{masood2020industry} and Casciani et al. \cite{casciani2022exploring} list finance among the biggest barriers. One explanation is that cost decides the matter only when a system already fits poorly, which would make fit the more basic issue. Third, the strongest evidence of benefit comes from single-case factory studies \cite{koc2025optimizing,bongomin2020improvement,bongomin2020complex,wong2014intelligent} that rely on sensors, RFID or optimisation software that most SMEs cannot afford. The AI studies \cite{chandola2009anomaly,liu2008isolation,schreyer2017detection,wong2006developing,shen2024optimization,herreros2025applied,bakumenko2022detecting,chen2012assembly,chan1998handling,alimran2019deep,guo2009intelligent} have the same weakness. Each tests one algorithm on one task, outside the firm's daily system, and false alarms remain a problem \cite{schreyer2017detection}. Few studies measure performance before and after a firm introduces a system, and those that do \cite{koc2025optimizing,bongomin2020improvement,bongomin2020complex} measure line efficiency, not data accuracy.
+
+
+\noindent Tables 2.1 and 2.2 summarise the 31 studies. Some study ERP in general firms and others study single production functions in clothing factories, but none studies both, and the AI studies test algorithms without a working system around them. None of the 31 studies evaluates a low-cost system that replaces spreadsheets across production, purchasing, invoicing and payroll in a small clothing manufacturer and uses AI to check its data and balance its sewing lines. OpsFlow addresses this gap.
+
+
+\subsection{Conclusion}
+
+\noindent The review leads to three conclusions. Spreadsheets are an unreliable basis for running operations, and informal checking does not fix them. Packaged ERP often fails SMEs because it fits their processes poorly, and price matters less. Digital tools and AI improve clothing production and catch data errors in real firms, but researchers test them one task at a time and outside an SME's daily system. OpsFlow is therefore a custom ERP system built around this firm's existing processes and introduced in stages, as Ghobakhloo \cite{ghobakhloo2018future} recommends. Its two AI features address the two problems the review found. Error detection catches unusual entries before staff save them, and sewing-line balancing assigns operations using each operator's measured speed. The evaluation must measure whether OpsFlow reduces errors and whether staff keep using it. Chapter 3 explains how I will design and evaluate OpsFlow.
+
